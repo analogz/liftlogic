@@ -51,7 +51,7 @@ test('route files are small OSM lines and a missing file falls back to the pin',
     assert.match(src, /if \(!res\.ok\) \{\s*routeCache\[id\] = null;\s*return null;/);
     assert.match(src, /\.catch\(\(\) => null\)/);
     assert.match(sw, /\.geojson/);
-    assert.match(sw, /const CACHE_NAME = 'liftlogic-v25'/);
+    assert.match(sw, /const CACHE_NAME = 'liftlogic-v26'/);
 
     const sandbox = { window: {}, console };
     sandbox.globalThis = sandbox;
