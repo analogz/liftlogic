@@ -79,7 +79,7 @@ test('glass skin screenshots with synthetic history', {
             return { accent, wall, brand, lime: document.documentElement.outerHTML.includes('#BFFF00') };
         })()`);
         expect(!/bfff00|00e676/.test(skin.accent), `accent is ${skin.accent}`);
-        expect(skin.wall.includes('forest-bg'), `wallpaper missing: ${skin.wall}`);
+        expect(skin.wall.includes('desert-bg'), `wallpaper missing: ${skin.wall}`);
         expect(skin.lime === false, 'lime hex still in the dashboard document');
         const overflow = await measureOverflow(session, 1280, 900, false);
         expect(overflow <= 1, `dashboard desktop overflow ${overflow}`);
@@ -472,14 +472,14 @@ async function auditContrast(session, label) {
                 if (bg && bg.a >= 0.98) break;
                 node = node.parentElement;
             }
-            // Sampled from the supplied forest, not a flat page wash.
-            // Open type (no panel) is judged on trunk and median woods, where titles sit.
-            // Type on a panel is also judged on a bright fern mass.
-            const forests = layers.length
-                ? [[30, 36, 28], [106, 141, 77], [154, 168, 90]]
-                : [[30, 36, 28], [47, 63, 35]];
-            const ratios = forests.map(forest => {
-                let acc = forest;
+            // Sampled from the supplied desert, not a flat page wash.
+            // Open type (no panel) is judged on shadowed scrub and median sand.
+            // Type on a panel is also judged on a sunlit boulder.
+            const deserts = layers.length
+                ? [[80, 86, 70], [148, 125, 108], [230, 211, 200]]
+                : [[80, 86, 70], [148, 125, 108]];
+            const ratios = deserts.map(desert => {
+                let acc = desert;
                 for (let i = layers.length - 1; i >= 0; i--) acc = composite(layers[i], acc);
                 return contrast(color.rgb, acc);
             });

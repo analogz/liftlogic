@@ -3,7 +3,7 @@
  * Enables offline functionality and caching
  */
 
-const CACHE_NAME = 'liftlogic-v25';
+const CACHE_NAME = 'liftlogic-v26';
 const OFFLINE_URL = './index.html';
 
 // Files to cache for offline use
@@ -19,8 +19,8 @@ const STATIC_ASSETS = [
     './css/leaderboard.css',
     './css/rides.css',
     './css/glass.css',
-    './assets/bg/forest-bg-desktop.webp',
-    './assets/bg/forest-bg-mobile.webp',
+    './assets/bg/desert-bg-desktop.webp',
+    './assets/bg/desert-bg-mobile.webp',
     './js/schedule-data.js',
     './js/rides-data.js',
     './js/ride-log.js',

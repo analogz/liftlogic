@@ -1,6 +1,6 @@
 /**
  * The glass skin is the LiftLogic Placard pass: white frost, black ink, one
- * typeface. The bundled forest art is the original WebP bytes (not a re-encode).
+ * typeface. The bundled desert art is a high-quality WebP plus a portrait crop of the same frame.
  */
 const assert = require('assert');
 const fs = require('fs');
@@ -20,33 +20,35 @@ function webpSize(data) {
     return { width, height };
 }
 
-test('forest background is a native WebP plus a portrait crop of the same art', () => {
-    const desktop = fs.readFileSync(path.join(root, 'assets/bg/forest-bg-desktop.webp'));
-    const mobile = fs.readFileSync(path.join(root, 'assets/bg/forest-bg-mobile.webp'));
+test('desert background is a native WebP plus a portrait crop of the same art', () => {
+    const desktop = fs.readFileSync(path.join(root, 'assets/bg/desert-bg-desktop.webp'));
+    const mobile = fs.readFileSync(path.join(root, 'assets/bg/desert-bg-mobile.webp'));
     const desktopSize = webpSize(desktop);
     const mobileSize = webpSize(mobile);
-    assert.deepStrictEqual(desktopSize, { width: 2544, height: 1904 });
-    assert.deepStrictEqual(mobileSize, { width: 880, height: 1904 });
+    assert.deepStrictEqual(desktopSize, { width: 2592, height: 1856 });
+    assert.deepStrictEqual(mobileSize, { width: 858, height: 1856 });
     assert.ok(desktop.length < 8404406);
     assert.ok(mobile.length < desktop.length);
     assert.strictEqual(fs.existsSync(path.join(root, 'assets/bg/village-bg-desktop.webp')), false);
     assert.strictEqual(fs.existsSync(path.join(root, 'assets/bg/village-bg-mobile.webp')), false);
+    assert.strictEqual(fs.existsSync(path.join(root, 'assets/bg/forest-bg-desktop.webp')), false);
+    assert.strictEqual(fs.existsSync(path.join(root, 'assets/bg/forest-bg-mobile.webp')), false);
 });
 
-test('glass skin and service worker point at the forest art', () => {
+test('glass skin and service worker point at the desert art', () => {
     const css = fs.readFileSync(path.join(root, 'css/glass.css'), 'utf8');
     const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-    assert.match(css, /forest-bg-desktop\.webp/);
-    assert.match(css, /forest-bg-mobile\.webp/);
+    assert.match(css, /desert-bg-desktop\.webp/);
+    assert.match(css, /desert-bg-mobile\.webp/);
     assert.doesNotMatch(css, /village-bg/);
     assert.match(css, /-webkit-backdrop-filter/);
     assert.match(css, /prefers-reduced-transparency/);
     assert.match(css, /pointer-events:\s*none/);
     assert.doesNotMatch(css, /#BFFF00|#00E676|#00D4FF/i);
-    assert.match(sw, /const CACHE_NAME = 'liftlogic-v25'/);
+    assert.match(sw, /const CACHE_NAME = 'liftlogic-v26'/);
     assert.match(sw, /\.\/css\/glass\.css/);
-    assert.match(sw, /\.\/assets\/bg\/forest-bg-desktop\.webp/);
-    assert.match(sw, /\.\/assets\/bg\/forest-bg-mobile\.webp/);
+    assert.match(sw, /\.\/assets\/bg\/desert-bg-desktop\.webp/);
+    assert.match(sw, /\.\/assets\/bg\/desert-bg-mobile\.webp/);
     assert.doesNotMatch(sw, /village-bg/);
 });
 
@@ -140,7 +142,7 @@ test('placard pass uses the white frost recipe and one typeface', () => {
     assert.match(glass, /--glass-fill:\s*rgba\(255,\s*255,\s*255,\s*0\.62\)/);
     assert.match(glass, /--glass-blur:\s*24px/);
     assert.match(glass, /--glass-sat:\s*1\.3/);
-    assert.match(glass, /forest-bg-desktop\.webp/);
+    assert.match(glass, /desert-bg-desktop\.webp/);
     assert.doesNotMatch(glass, /--glass-dark|--glass-overlay|--glass-modal|radial-gradient/);
     assert.match(glass, /--font-sans:\s*"Instrument Sans"/);
     assert.match(glass, /--font-mono:\s*var\(--font-sans\)/);
